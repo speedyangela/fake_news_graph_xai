@@ -138,7 +138,7 @@ def run_gnn_progress_placeholder() -> None:
 
 def main() -> None:
     st.set_page_config(
-        page_title="A.R.I.A.N.E",
+        page_title="Fake News Detector",
         layout="wide",
         initial_sidebar_state="expanded",
     )
@@ -153,10 +153,10 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown("# A.R.I.A.N.E")
+    st.markdown("# Fake News Detector")
     st.markdown(
         '<p style="font-size:1.2rem;color:#64748b;margin-top:-0.5rem;margin-bottom:1.2rem;">'
-        "XAI (Fake News Detector)</p>",
+        "Détection de fake news par la forme de leur diffusion</p>",
         unsafe_allow_html=True,
     )
     st.markdown(
@@ -245,7 +245,7 @@ def main() -> None:
             "périphérie peu connectée entre elle (schéma type étoile)."
         )
 
-    st.subheader("Explication visuelle (XAI)")
+    st.subheader("Visualisation du réseau")
     st.caption(
         "Taille et couleur des nœuds = **degré** (même logique que `visualize.py`). "
         "Les **hubs** ressortent immédiatement à l’œil."

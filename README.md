@@ -1,4 +1,4 @@
-# Détection Algorithmique de Désinformation par les Graphes (XAI)
+# Détection Algorithmique de Désinformation par les Graphes
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://fakenewsgraphxai-efszqkiiftvbbvoylzvzgw.streamlit.app)
 
@@ -26,7 +26,7 @@ Ce projet propose une approche pour contrer la désinformation sur les réseaux 
 | `baseline_model.py` | Random Forest (scikit-learn) sur les seules features topologiques ; train/test 80/20 ; accuracy, F1, matrice de confusion. |
 | `gnn_model.py` | GCN + pooling + tête racine (logique proche de l’exemple UPFD PyG) ; `CrossEntropyLoss`, Adam ; métriques sur le test. |
 | `visualize.py` | Figure Real vs Fake : graphes NetworkX, taille et couleur proportionnelles au degré → `comparaison_graphes.png`. |
-| `app.py` | Streamlit : vitrine XAI avec graphes simulés*(mock) pour illustrer hubs et formes de réseau. |
+| `app.py` | Streamlit : démo avec graphes simulés*(mock) pour illustrer hubs et formes de réseau. |
 | `test_env.py` | Vérification rapide des versions (PyTorch, PyG, NetworkX). |
 | `requirements.txt` | Dépendances Python principales. |
 
@@ -121,14 +121,12 @@ Les graphes sont souvent des arbres : le clustering moyen peut être nul; densit
 
 ---
 
-## Résultats indicatifs 
+## Résultats
 
-Dépendent de la graine, du matériel et des hyperparamètres.
+- **Random Forest** (4 features topologiques, échantillon de 800 graphes) : accuracy **0,80**, F1 **0,80**.
+- **GCN** (structure + features BERT, jeu complet) : F1 **0,93**.
 
-- **Baseline** (topologie seule) : souvent **~80 %** d’accuracy sur échantillon équilibré.
-- **GCN** (structure + BERT nodal) : peut dépasser **90 %** sur le test avec un entraînement suffisant.
-
-À reproduire localement pour des chiffres précis.
+> La démo Streamlit (`app.py`) est une **illustration sur des graphes simulés**, pas le modèle entraîné : ses verdicts et scores de confiance ne proviennent pas du GCN ci-dessus.
 
 ---
 
